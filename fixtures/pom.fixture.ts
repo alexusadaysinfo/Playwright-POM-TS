@@ -4,10 +4,10 @@
 
 import { test as base } from '@playwright/test';
 import PomManager from '../pages/ManagePage';
-import { validUser } from '../test-data/validUser';
+import { validUser } from '../test-data/validUser.ts';
 
 type MyFixtures = {
-  pm: PomManager;                       
+  pm: PomManager;
   validUser: { username: string; password: string };
 };
 
@@ -18,7 +18,7 @@ export const test = base.extend<MyFixtures>({
   },
 
   // Plain value fixture (available in every test)
-  validUser,
+  validUser: validUser,
 });
 
 export { expect } from '@playwright/test';
